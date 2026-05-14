@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: apl_mongodb
+    ports:
+      - "27020:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: apl_app
+    ports:
+      - "8080:8080"
+    command: npx nodemon index.js
+    volumes:
+      - ./:/usr/src/app
+      - /usr/src/app/node_modules
+      - /usr/src/app/apl/node_modules
+    environment:
+      - PORT=8080
+    env_file:
+      - .env
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

@@ -1,0 +1,6 @@
+.env
+docker-compose.yml
+node_modules
+apl/node_modules
+apl/dist
+.git
